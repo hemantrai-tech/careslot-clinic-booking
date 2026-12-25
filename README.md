@@ -67,3 +67,10 @@ This version is a Node server with a local SQLite database. It is suitable for l
 ## AI usage
 
 See [AI_USAGE.md](./AI_USAGE.md) for a concise account of AI-assisted development and the runtime summarizer.
+
+## Submission materials
+
+- [Build strategy](./BUILD_STRATEGY.md) explains the scope, design choices, and validation status.
+- [AI walkthrough guide](./AI_WALKTHROUGH.md) is an approximately 18-minute source walkthrough outline.
+- [Architecture](./ARCHITECTURE.md) describes the request flow and database model.
+- [Submission guide](./CareSlot_Submission_Guide.pdf) combines the build strategy and walkthrough outline in a printable PDF.
