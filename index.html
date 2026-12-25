@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <meta name="description" content="CareSlot is a clinic appointment workspace with conflict-safe booking and AI-assisted note summaries." />
+    <title>CareSlot | Clinic workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" aria-label="CareSlot home"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M5 16h22"/><circle cx="16" cy="16" r="12"/></svg></span><span>care<span class="brand-soft">slot</span></span></a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+          <a class="nav-link" href="#appointments"><span class="nav-icon">▦</span> Appointments</a>
+          <a class="nav-link" href="#notes"><span class="nav-icon">✳</span> Note assistant <span class="new-tag">AI</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="clinic-card"><span class="clinic-avatar">+</span><div><strong>Willow Creek Clinic</strong><small>Demo workspace</small></div><span class="more">···</span></div>
+          <div class="profile-row"><div class="profile-avatar">JM</div><div><strong>Jamie Morgan</strong><small>Clinic coordinator</small></div><button class="icon-button" aria-label="Profile options">⌄</button></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar"><div class="crumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="crumb-current">Overview</strong></div><div class="top-actions"><span class="status-pill"><i></i> Clinic open</span><button class="help-button" aria-label="Help">?</button><div class="profile-avatar top-avatar">JM</div></div></header>
+        <div class="page-wrap">
+          <section class="welcome-row"><div><p class="eyebrow">MONDAY, OCTOBER 20, 2025 <span class="eyebrow-dot"></span> YOUR CLINIC AT A GLANCE</p><h1 id="page-title">Good morning, Jamie <span class="wave">✳</span></h1><p class="subhead">A calm start to a well-organized day.</p></div><button class="button primary" id="open-booking"><span class="button-plus">+</span> New appointment</button></section>
+
+          <section class="metrics-grid" aria-label="Today's clinic summary">
+            <article class="metric-card"><div class="metric-top"><span>Appointments today</span><span class="metric-icon mint">▦</span></div><strong id="metric-total">—</strong><div class="metric-foot"><span class="metric-muted">Across all providers</span></div><div class="metric-spark spark-mint"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Available slots</span><span class="metric-icon lilac">◷</span></div><strong id="metric-open">—</strong><div class="metric-foot"><span class="metric-muted">Ready to book</span></div><div class="metric-spark spark-purple"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Providers on duty</span><span class="metric-icon peach">♧</span></div><strong id="metric-doctors">—</strong><div class="metric-foot"><span class="metric-muted">Today</span></div><div class="metric-spark spark-peach"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="metric-card highlight-card"><div class="metric-top"><span>Booking confidence</span><span class="metric-icon leaf">✓</span></div><strong>Protected</strong><div class="metric-foot"><span class="metric-muted">Each provider slot is unique</span></div><span class="shield-art" aria-hidden="true">✦</span></article>
+          </section>
+
+          <section class="content-grid" id="overview">
+            <div class="left-column">
+              <article class="panel schedule-panel" id="appointments">
+                <div class="panel-heading"><div><p class="eyebrow small-eyebrow">YOUR DAY, IN VIEW</p><h2>Today’s schedule</h2></div><div class="date-control"><button id="prev-day" class="date-arrow" aria-label="Previous day">‹</button><label class="date-field"><span aria-hidden="true">▦</span><input type="date" id="selected-day" aria-label="Schedule date" /></label><button id="next-day" class="date-arrow" aria-label="Next day">›</button><button class="button secondary compact" id="today-button">Today</button></div></div>
+                <div class="schedule-summary"><div class="provider-stack" id="provider-stack" aria-label="Providers"></div><span id="schedule-count">Loading appointments…</span><button class="text-button" id="view-all">View all <span>↗</span></button></div>
+                <div class="schedule-list" id="schedule-list" aria-live="polite"></div>
+              </article>
+
+              <article class="panel availability-panel"><div class="panel-heading"><div><p class="eyebrow small-eyebrow">QUICK LOOK</p><h2>Provider availability</h2></div><span class="mini-date" id="availability-date"></span></div><div id="availability-list" class="availability-list"></div></article>
+            </div>
+
+            <aside class="right-column">
+              <article class="panel assistant-panel" id="notes"><div class="assistant-title"><span class="sparkle">✳</span><div><p class="eyebrow small-eyebrow">CARE NOTES</p><h2>Note assistant</h2></div><span class="ai-badge">AI</span></div><p class="assistant-copy">Turn a visit note into a clear handoff summary. Review the result before adding it to a record.</p><div class="sample-note-label"><span>TRY A FICTIONAL EXAMPLE</span><button id="load-sample" class="text-button">Load example</button></div><textarea id="note-input" maxlength="5000" placeholder="Paste a fictional visit note here…" aria-label="Fictional visit note"></textarea><div class="note-meta"><span id="char-count">0 / 5,000</span><span>Summary isn’t saved</span></div><button class="button primary summarize-button" id="summarize-button"><span>✳</span> Summarize note</button><div class="summary-output hidden" id="summary-output" aria-live="polite"></div><p class="note-footnote">Demo only. Use fictional notes. Summary needs clinician review.</p></article>
+
+              <article class="panel provider-panel"><div class="panel-heading"><div><p class="eyebrow small-eyebrow">YOUR TEAM</p><h2>Providers</h2></div><button class="icon-button round" aria-label="More provider options">···</button></div><div id="provider-list" class="provider-list"></div><button class="button secondary full-button" id="show-providers">See all providers <span>→</span></button></article>
+
+              <article class="tip-card"><span class="tip-icon">✦</span><div><strong>A little more breathing room</strong><p>Use the slot view to find an opening that works for everyone.</p></div><button class="tip-arrow" id="tip-booking" aria-label="Book an appointment">↗</button></article>
+            </aside>
+          </section>
+          <footer class="footer"><span>CareSlot <span>·</span> Clinic workspace demo</span><span>Sample data only <span>·</span> <a href="/api/health" id="api-health">System status</a></span></footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="booking-dialog" class="booking-dialog">
+      <form id="booking-form" method="dialog" class="dialog-card">
+        <div class="dialog-heading"><div><p class="eyebrow small-eyebrow">NEW BOOKING</p><h2>Find a time that works</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Close booking form">×</button></div>
+        <p class="dialog-copy">Choose a provider and an open appointment slot.</p>
+        <label class="form-label">Provider<select id="booking-doctor" required></select></label>
+        <label class="form-label">Date<input id="booking-date" type="date" required /></label>
+        <span class="form-label slot-label">Available time</span><div class="slot-grid" id="slot-grid"></div>
+        <input type="hidden" id="booking-time" />
+        <div class="form-divider"></div>
+        <div class="form-row"><label class="form-label">Patient name<input id="patient-name" maxlength="80" autocomplete="name" placeholder="e.g. Avery Brooks" required /></label><label class="form-label">Email<input id="patient-email" type="email" maxlength="160" autocomplete="email" placeholder="avery@example.com" required /></label></div>
+        <label class="form-label">Visit reason<input id="visit-reason" maxlength="180" placeholder="e.g. Annual check-up" required /></label>
+        <div class="dialog-error hidden" id="booking-error" role="alert"></div>
+        <div class="dialog-actions"><button type="button" class="button secondary" id="cancel-dialog">Cancel</button><button type="submit" class="button primary" id="confirm-booking">Confirm appointment <span>→</span></button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

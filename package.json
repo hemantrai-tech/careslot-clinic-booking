@@ -1,0 +1,13 @@
+{
+  "name": "careslot-clinic-booking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Clinic appointment booking with conflict-safe slots and AI note summaries",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node build.mjs"
+  }
+}
